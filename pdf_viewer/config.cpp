@@ -257,6 +257,7 @@ bool SMARTCASE_SEARCH = false;
 bool SHOW_DOCUMENT_NAME_IN_STATUSBAR = false;
 bool NUMERIC_TAGS = false;
 bool SHOULD_HIGHLIGHT_LINKS = false;
+bool EXTERNAL_LINKS = true;
 bool SHOULD_HIGHLIGHT_UNSELECTED_SEARCH = false;
 int KEYBOARD_SELECT_FONT_SIZE = 20;
 int DOCUMENTATION_FONT_SIZE = 16;
@@ -1034,6 +1035,7 @@ ConfigManager::ConfigManager(const Path& default_path, const Path& auto_path, co
     add_bool(L"show_document_name_in_statusbar", &SHOW_DOCUMENT_NAME_IN_STATUSBAR);
     add_bool(L"numeric_tags", &NUMERIC_TAGS);
     add_bool(L"highlight_links", &SHOULD_HIGHLIGHT_LINKS);
+    add_bool(L"external_links", &EXTERNAL_LINKS);
     add_bool(L"should_highlight_unselected_search", &SHOULD_HIGHLIGHT_UNSELECTED_SEARCH);
     add_bool(L"fuzzy_searching", &FUZZY_SEARCHING);
     add_bool(L"inverted_horizontal_scrolling", &INVERTED_HORIZONTAL_SCROLLING);

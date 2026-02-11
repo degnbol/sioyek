@@ -188,6 +188,7 @@ extern bool CASE_SENSITIVE_SEARCH;
 extern bool SMARTCASE_SEARCH;
 extern bool SHOW_DOCUMENT_NAME_IN_STATUSBAR;
 extern bool SHOULD_HIGHLIGHT_LINKS;
+extern bool EXTERNAL_LINKS;
 extern float SCROLL_VIEW_SENSITIVITY;
 extern std::wstring STATUS_BAR_FORMAT;
 extern std::wstring RIGHT_STATUS_BAR_FORMAT;
@@ -765,7 +766,7 @@ void MainWidget::mouseMoveEvent(QMouseEvent* mouse_event) {
     if (!is_scratchpad_mode()){
         if (opengl_widget->is_window_point_in_overview(normal_mpos)) {
             link = doc()->get_link_in_pos(opengl_widget->window_pos_to_overview_pos(normal_mpos));
-            if (link) {
+            if (link && (EXTERNAL_LINKS || link.value().uri.substr(0, 4) != "http")) {
                 setCursor(Qt::PointingHandCursor);
             }
             else {
@@ -774,7 +775,8 @@ void MainWidget::mouseMoveEvent(QMouseEvent* mouse_event) {
             return;
         }
 
-        if (main_document_view && (link = main_document_view->get_link_in_pos(mpos))) {
+        if (main_document_view && (link = main_document_view->get_link_in_pos(mpos))
+            && (EXTERNAL_LINKS || link.value().uri.substr(0, 4) != "http")) {
             // show hand cursor when hovering over links
             setCursor(Qt::PointingHandCursor);
 
@@ -4736,6 +4738,7 @@ void MainWidget::on_new_paper_added(const std::wstring& file_path) {
 }
 void MainWidget::handle_link_click(const PdfLink& link) {
     if (link.uri.substr(0, 4).compare("http") == 0) {
+        if (!EXTERNAL_LINKS) return;
         open_web_url(utf8_decode(link.uri));
         return;
     }
